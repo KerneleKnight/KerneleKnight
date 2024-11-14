@@ -2,18 +2,10 @@
 title: "H1-B Visa Petitions for Data Science Positions in 2015"
 author: "Sharan Naribole"
 output:
-  html_notebook:
-    theme: united
-    toc: yes
-    toc_depth: 2
-  html_document:
-    fig_caption: yes
-    fig_height: 8
-    fig_width: 10
-    theme: united
-    toc: yes
-    toc_depth: 2
-  pdf_document: default
+  md_document:
+    variant: markdown_github
+    toc: true
+    fig_height: 4
 ---
 
 In this notebook, I will focus on the cleaning and transformation of H-1B disclosure data for the period 2011-2016. Let's begin by loading the relevant libraries.
@@ -509,9 +501,9 @@ saveRDS(h1b_df_tx,"h1b_transformed.rds")
 I also save a compact version of the dataframe with only the relevant columns.
 
 ```{r}
-h1b_df_tx %>%
-  select(-PW_UNIT_OF_PAY, -SOC_NAME,-CASE_NUMBER,-WORKSITE_CITY) -> h1b_compact
+#h1b_df_tx %>%
+#  select(-PW_UNIT_OF_PAY, -SOC_NAME,-CASE_NUMBER,-WORKSITE_CITY) -> h1b_compact
 
-saveRDS(h1b_compact, "h1b_compact.rds")
+#saveRDS(h1b_compact, "h1b_compact.rds")
 ```
 For some of the functions created in this notebook, I have added them to a separate helpers.R file for efficient reuse.
